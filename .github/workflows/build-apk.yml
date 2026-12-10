@@ -25,17 +25,11 @@ jobs:
     - name: Setup Android SDK
       uses: android-actions/setup-android@v3
       with:
-        packages: 
-          - 'android-34'
-          - 'build-tools-34.0.0'
-          - 'ndk-25.2.9519653'
+        packages: 'android-34 build-tools-34.0.0'
 
     - name: Cache Gradle packages
       uses: actions/cache@v4
       with:
-        path: |
-          ~/.gradle/caches
-          ~/.gradle/wrapper
         key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
 
     - name: Build APK
@@ -50,13 +44,9 @@ jobs:
     - name: Create Release
       if: success() && github.event_name == 'push'
       uses: softprops/action-gh-release@v2
-      id: create_release
       with:
         tag_name: v${{ github.run_number }}
-        name: "APK Build #${{ github.run_number }}"
-        draft: false
-        prerelease: false
-        files: |
-          app/build/outputs/apk/debug/app-debug.apk
+        name: APK Build #${{ github.run_number }}
+        files: app/build/outputs/apk/debug/app-debug.apk
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
