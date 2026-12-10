@@ -1,0 +1,22 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.JarvisCallApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/cyan_200</item>
+        <item name="colorPrimaryContainer">@color/teal_202</item>
+        <item name="colorSecondary">@color/cyan_70</item>
+        <item name="colorSecondaryContainer">@color/cyan_20</item>
+        <item name="colorScheme">@null</item>
+        <item name="android:statusBarColor">?attr/colorPrimaryContainer</item>
+        <item name="android:systemBars">dark</item>
+    </style>
+
+    <style name="Theme.JarvisCallApp.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.JarvisCallApp.CallScreen" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:colorBackground">@color/black</item>
+    </style>
+</resources>

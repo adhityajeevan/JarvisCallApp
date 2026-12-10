@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cyan_200">#00FFFF</color>
+    <color name="cyan_70">#00AAAA</color>
+    <color name="cyan_20">#003333</color>
+    <color name="cyan_202">#006666</color>
+    <color name="teal_202">#006666</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="red_400">#FF0000</color>
+    <color name="green_400">#00FF00</color>
+    <color name="yellow_400">#FFFF00</color>
+</resources>

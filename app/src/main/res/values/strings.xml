@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">JARVIS Call</string>
+    <string name="calling">Calling JARVIS...</string>
+    <string name="incoming_call">Incoming JARVIS Call</string>
+    <string name="answer">Answer</string>
+    <string name="decline">Decline</string>
+    <string name="end_call">End Call</string>
+    <string name="mute">Mute</string>
+    <string name="unmute">Unmute</string>
+    <string name="speaker_on">Speaker On</string>
+    <string name="speaker_off">Speaker Off</string>
+    <string name="permission_mic">Microphone permission needed for calls</string>
+    <string name="permission_notifications">Notification permission needed for incoming calls</string>
+</resources>
