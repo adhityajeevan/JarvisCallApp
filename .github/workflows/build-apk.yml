@@ -25,10 +25,10 @@ jobs:
     - name: Setup Android SDK
       uses: android-actions/setup-android@v3
       with:
-        api-level: 34
-        build-tools: 34.0.0
-        ndk: 25.2.9519653
-        cmake: 3.22.1
+        packages: 
+          - 'android-34'
+          - 'build-tools-34.0.0'
+          - 'ndk-25.2.9519653'
 
     - name: Cache Gradle packages
       uses: actions/cache@v4
@@ -41,20 +41,11 @@ jobs:
     - name: Build APK
       run: ./gradlew assembleDebug
 
-    - name: Build Release APK (unsigned)
-      run: ./gradlew assembleRelease
-
     - name: Upload Debug APK
       uses: actions/upload-artifact@v4
       with:
         name: debug-apk
         path: app/build/outputs/apk/debug/*.apk
-
-    - name: Upload Release APK
-      uses: actions/upload-artifact@v4
-      with:
-        name: release-apk
-        path: app/build/outputs/apk/release/*.apk
 
     - name: Create Release
       if: success() && github.event_name == 'push'
@@ -67,6 +58,5 @@ jobs:
         prerelease: false
         files: |
           app/build/outputs/apk/debug/app-debug.apk
-          app/build/outputs/apk/release/app-release-unsigned.apk
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
